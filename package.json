@@ -1,0 +1,42 @@
+{
+  "name": "demoblaze-qa",
+  "version": "1.0.0",
+  "description": "QA Automation Suite — demoblaze.com | Cypress + Cucumber (Frontend) | Karate (Backend)",
+  "author": "QA Automation Architect",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test:frontend": "cypress run",
+    "test:frontend:open": "cypress open",
+    "test:frontend:headed": "cypress run --headed --no-exit",
+    "test:backend": "mvn test -f pom.xml",
+    "test:all": "npm run test:backend && npm run test:frontend",
+    "report:frontend": "node frontend/scripts/generate-report.js",
+    "sonar": "sonar-scanner",
+    "sonar:ci": "sonar-scanner -Dsonar.token=$SONAR_TOKEN",
+    "clean": "rm -rf frontend/cypress/videos frontend/cypress/screenshots reports/frontend/* reports/backend/*"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^21.0.2",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.3",
+    "@faker-js/faker": "^9.8.0",
+    "cypress": "^13.17.0",
+    "sonarqube-scanner": "^4.0.0",
+    "esbuild": "^0.25.5",
+    "multiple-cucumber-html-reporter": "^3.9.0"
+  },
+  "cypress-cucumber-preprocessor": {
+    "nonGlobalStepDefinitions": false,
+    "stepDefinitions": "frontend/cypress/support/step-definitions/**/*.js",
+    "json": {
+      "enabled": true,
+      "output": "reports/frontend/cucumber-report.json"
+    },
+    "html": {
+      "enabled": false
+    }
+  }
+}

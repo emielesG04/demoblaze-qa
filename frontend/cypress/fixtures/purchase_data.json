@@ -1,0 +1,14 @@
+{
+  "buyer": {
+    "name": "John Doe",
+    "country": "Colombia",
+    "city": "Bogota",
+    "creditCard": "4111111111111111",
+    "month": "05",
+    "year": "2026"
+  },
+  "products": [
+    "Samsung galaxy s6",
+    "Nokia lumia 1520"
+  ]
+}
