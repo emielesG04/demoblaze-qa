@@ -2,7 +2,8 @@
 node_modules/
 /dist
 /build
-
+reports/
+target/
 
 .env
 .env.local
