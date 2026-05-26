@@ -653,7 +653,12 @@ npm run test:all
 
 ---
 
+## Reporte
+<img width="2986" height="1496" alt="Evidencias Servicios" src="https://github.com/user-attachments/assets/ca83cdc2-63b8-4641-9a91-0effcdc29e88" />
+<img width="2978" height="1592" alt="evidencias web" src="https://github.com/user-attachments/assets/8b679ee2-785d-4e52-b4ea-90886b01ff30" />
+
+---
+
 ## Autor
 
-Desarrollado siguiendo estándares de la industria:
-**Clean Code · BDD · Screenplay Pattern · Arquitectura Escalable**
+**Elvis M Mieles**
