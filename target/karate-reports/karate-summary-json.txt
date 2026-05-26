@@ -1,1 +1,0 @@
-{"efficiency":0.0,"totalTime":0.0,"threads":1,"resultDate":"2026-05-26 02:45:12 p. m.","env":"dev","version":"1.4.0","scenariosfailed":0,"featureSummary":[],"featuresPassed":0,"featuresFailed":0,"featuresSkipped":0,"scenariosPassed":0,"elapsedTime":203.0}
