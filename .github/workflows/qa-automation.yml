@@ -17,6 +17,9 @@ on:
 
 jobs:
 
+  # ==========================================
+  # CYPRESS E2E TESTS
+  # ==========================================
   cypress-e2e:
 
     name: Cypress E2E Tests
@@ -36,7 +39,6 @@ jobs:
           node-version: 20
           cache: npm
           cache-dependency-path: package-lock.json
-
       - name: Install Dependencies
         run: npm install
 
@@ -46,13 +48,14 @@ jobs:
       - name: Run Cypress Tests
         run: npx cypress run --browser chrome
 
-      - name: Upload Cypress Screenshots
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: cypress-screenshots
-          path: cypress/screenshots
-          if-no-files-found: ignore
+      - name: Debug Cypress Files
+        if: always()
+        run: |
+          echo "===== CYPRESS VIDEOS ====="
+          find cypress/videos || true
+
+          echo "===== CYPRESS SCREENSHOTS ====="
+          find cypress/screenshots || true
 
       - name: Upload Cypress Videos
         if: always()
@@ -60,7 +63,15 @@ jobs:
         with:
           name: cypress-videos
           path: cypress/videos
-          if-no-files-found: ignore
+          if-no-files-found: warn
+
+      - name: Upload Cypress Screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots
+          if-no-files-found: warn
 
   karate-api:
 
@@ -91,14 +102,25 @@ jobs:
       - name: Run Karate Tests
         run: mvn clean test
 
+      - name: Debug Karate Reports
+        if: always()
+        run: |
+          echo "===== TARGET FOLDERS ====="
+          find target || true
+
       - name: Upload Karate Reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: karate-reports
-          path: target/karate-reports
-          if-no-files-found: ignore
+          path: |
+            target/karate-reports
+            target/surefire-reports
+          if-no-files-found: warn
 
+  # ==========================================
+  # QA SUMMARY
+  # ==========================================
   qa-summary:
 
     name: QA Summary
