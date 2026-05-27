@@ -654,11 +654,36 @@ npm run test:all
 ---
 
 ## Reporte
-<img width="2986" height="1496" alt="Evidencias Servicios" src="https://github.com/user-attachments/assets/ca83cdc2-63b8-4641-9a91-0effcdc29e88" />
-<img width="2978" height="1592" alt="evidencias web" src="https://github.com/user-attachments/assets/8b679ee2-785d-4e52-b4ea-90886b01ff30" />
+
+## 📊 Reportes y Evidencias de Ejecución
+
+El proyecto genera reportes automáticos tras cada ciclo de pruebas. Las capturas de pantalla, logs y reportes interactivos están centralizados en el directorio [`/evidencias`](./evidencias).
+
+### 🟢 Evidencias de Servicios (Backend - Karate DSL)
+Muestra el estado de salud de los endpoints, contratos de las APIs y tiempos de respuesta.
+
+<img src="https://github.com/user-attachments/assets/ca83cdc2-63b8-4641-9a91-0effcdc29e88" width="100%" alt="Reporte de Ejecución - Servicios API" />
 
 ---
 
-## Autor
+### 🌐 Evidencias Web (Frontend - Cucumber E2E)
+Muestra el flujo de navegación de la interfaz de usuario, incluyendo las validaciones del carrito de compras.
 
-**Elvis M Mieles**
+<img src="https://github.com/user-attachments/assets/8b679ee2-785d-4e52-b4ea-90886b01ff30" width="100%" alt="Reporte de Ejecución - Frontend Web" />
+---
+
+# 📖 Documentación del Proyecto
+
+Este repositorio implementa una estrategia de pruebas híbrida que valida de manera integral tanto la capa de servicios (API) como la capa de interfaz de usuario (E2E Web). 
+
+Toda la arquitectura de pruebas, el análisis de cobertura y el estado de la certificación se encuentran centralizados en el siguiente documento maestro:
+
+### 📄 [Informe Técnico de Calidad - DemoBlaze](./documentos/informe_tecnico_calidad_demoblaze.pdf)
+
+Al consultar este informe, encontrará el desglose detallado de los siguientes componentes:
+*   **Estrategia de Automatización:** Fundamentos teóricos y técnicos de la integración de Karate DSL (Backend) y Cucumber (Frontend).
+*   **Métricas de Ejecución:** Resultados cuantitativos de los *test runs*, incluyendo tasas de éxito, fallos técnicos y análisis de regresión.
+*   **Gobierno de Datos y Bugs:** Reporte extendido del defecto estructural de contratos (`BUG-001`) y el plan de acción para la mitigación de riesgos.
+*   **Plan de Certificación:** Criterios de aceptación (*Definition of Done*) y requerimientos obligatorios para la promoción a entornos productivos.
+
+> 💡 *Nota: Se recomienda revisar este documento antes de realizar cualquier modificación en el pipeline de Integración Continua (CI/CD) para comprender los umbrales de calidad requeridos.*
